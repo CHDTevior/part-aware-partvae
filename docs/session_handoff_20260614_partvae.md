@@ -326,7 +326,7 @@ Public Hugging Face weight/config repo:
 ```text
 https://huggingface.co/Tevior/partvae-overlap-128-20260614
 visibility: public
-latest verified commit: 471043fb230f2e914f7cf901a12eef9793212324
+verified full-weight upload commit: 471043fb230f2e914f7cf901a12eef9793212324
 ```
 
 HF repo includes:
