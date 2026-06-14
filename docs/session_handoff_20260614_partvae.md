@@ -263,3 +263,95 @@ net_best_matching.pth
 run.log
 TensorBoard event file
 ```
+
+## 5. Final PartVAE result and exports
+
+Training status:
+
+```text
+finished
+configured total_iter: 450000
+final saved global iter: 451000
+final save reason: script final eval/save boundary
+```
+
+Final output directory:
+
+```text
+/iridisfs/scratch/ts1v23/workspace/part-aware-vqvae/output/partvae/2026-06-14-05-32-46_partvae_overlap_128_20260614/
+```
+
+Final checkpoint inventory:
+
+```text
+net_best_fid.pth
+net_best_div.pth
+net_best_top1.pth
+net_best_top3.pth
+net_best_matching.pth
+net_last.pth
+train_state_latest.pth
+run.log
+events.out.tfevents.1781411566.swarma1004.1013993.0
+```
+
+Training-time selector metrics from `run.log`:
+
+| Selector | Iter | FID | Diversity | Top1 | Top2 | Top3 | Matching |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| best_fid | 106000 | 0.0160 | 9.4856 | 0.5100 | 0.6935 | 0.7979 | 2.9188 |
+| best_top1 | 156000 | 0.0342 | 9.7961 | 0.5306 | 0.7048 | 0.8005 | 2.9322 |
+| best_top3 | 161000 | 0.0374 | 9.5267 | 0.5266 | 0.7207 | 0.8285 | 2.8861 |
+| best_matching | 96000 | 0.0328 | 9.5960 | 0.5186 | 0.7221 | 0.8145 | 2.8536 |
+| final/last | 451000 | 0.0989 | 9.3390 | 0.5126 | 0.6782 | 0.7846 | 3.0360 |
+
+Recommended selector:
+
+```text
+Use net_best_fid.pth for reconstruction-FID comparison by default.
+Use train_state_latest.pth only for resume.
+```
+
+Public GitHub code repo:
+
+```text
+https://github.com/CHDTevior/part-aware-partvae
+visibility: public
+branch: main
+initial export commit: 2f1f6d5e65ca0de6e3fd285c8e43a75ddd56f77d
+```
+
+Public Hugging Face weight/config repo:
+
+```text
+https://huggingface.co/Tevior/partvae-overlap-128-20260614
+visibility: public
+latest verified commit: 471043fb230f2e914f7cf901a12eef9793212324
+```
+
+HF repo includes:
+
+```text
+checkpoints/net_best_*.pth
+checkpoints/net_last.pth
+checkpoints/train_state_latest.pth
+checkpoints/config.json
+checkpoints/skeleton_partition.json
+configs/config.json
+configs/train_config.json
+configs/skeleton_partition.json
+configs/source.txt
+code/
+docs/
+logs/
+METRICS.md
+manifest.sha256
+```
+
+Reproducibility note:
+
+- `config.json` and `skeleton_partition.json` are duplicated under both
+  `configs/` and `checkpoints/` in the HF repo.
+- A local load smoke using the HF staging code + config + `net_best_fid.pth`
+  passed with no missing or unexpected model keys.
+- The HF repo was verified public through `huggingface_hub.HfApi.model_info`.
